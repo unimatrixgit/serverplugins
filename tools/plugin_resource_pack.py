@@ -171,14 +171,15 @@ def build(output, source_commit, vanilla, source_root=SOURCE):
     if not re.fullmatch('[a-f0-9]{40}',source_commit):raise ValueError('Exact source SHA required')
     lock=json.loads((source_root/'inputs.lock.json').read_text(encoding='utf-8'))
     files,vanilla_art=plugin_vanilla_art.load(vanilla)
-    owner_root=ROOT/'network/resource-pack/owner-items'
-    if (owner_root/'inputs.json').is_file():
-        approved=json.loads((owner_root/'inputs.json').read_text(encoding='utf-8'))['entries']
-        expected={r['path']:r['sha256'] for r in approved}
-        actual={p.relative_to(owner_root/'overlay').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (owner_root/'overlay').rglob('*') if p.is_file()}
-        if actual!=expected or any(not n.startswith('assets/minecraft/textures/item/') or '..' in Path(n).parts or not n.endswith(('.png','.png.mcmeta')) for n in actual):raise ValueError('Owner item overlay differs from its reviewed boundary')
+    for layer,subdir in [('owner-items','item'),('desert-blocks','block')]:
+        owner_root=ROOT/'network/resource-pack'/layer
+        if (owner_root/'inputs.json').is_file():
+            approved=json.loads((owner_root/'inputs.json').read_text(encoding='utf-8'))['entries']
+            expected={r['path']:r['sha256'] for r in approved}
+            actual={p.relative_to(owner_root/'overlay').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (owner_root/'overlay').rglob('*') if p.is_file()}
+            if actual!=expected or any(not n.startswith('assets/minecraft/textures/'+subdir+'/') or '..' in Path(n).parts or not n.endswith(('.png','.png.mcmeta')) for n in actual):raise ValueError('Reviewed texture layer differs from its boundary')
     replacements=[]
-    for directory in (ROOT/'network/resource-pack/owner-items/overlay',source_root/'legacy',ROOT/'network/resource-pack/shared',source_root/'overlay'):
+    for directory in (ROOT/'network/resource-pack/desert-blocks/overlay',ROOT/'network/resource-pack/owner-items/overlay',source_root/'legacy',ROOT/'network/resource-pack/shared',source_root/'overlay'):
         for path in sorted(directory.rglob('*')):
             if path.is_file():
                 key=path.relative_to(directory).as_posix();payload=path.read_bytes()

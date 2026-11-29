@@ -1,0 +1,43 @@
+{
+  "vendor": "Axiom",
+  "version": "6.0.1+26.2",
+  "main": "com.moulberry.axiom.AxiomPaper",
+  "apiVersion": "26.2",
+  "source": "official Modrinth version93qRRLuz",
+  "approvedServers": [
+    "lobby",
+    "arrakis"
+  ],
+  "binaryCommitted": false,
+  "futureBuildPolicy": "Retain installed pinned vendor JAR and existing config; do not remove, replace or redistribute it with first-party runtime artifacts.",
+  "operatorAuthority": "Owner explicitly requested add the JAR",
+  "opGranted": false,
+  "versionBypass": false,
+  "worldEditsPerformed": false,
+  "receipts": [
+    {
+      "server": "lobby",
+      "status": "paper-ready-axiom-enabled",
+      "sourceUrl": "https://cdn.modrinth.com/data/evkiwA7V/versions/93qRRLuz/AxiomPaperPlugin-6.0.1-for-MC26.2.jar",
+      "filename": "AxiomPaperPlugin-6.0.1-for-MC26.2.jar",
+      "sha256": "06f38a38e068e6008663b42c031df44f83cbb4dd097f945c234a5d5d64be0018",
+      "configSha256": "acca86fe25866bb3c2cec759dba4395f246dd52c058245b371881862d91ab468",
+      "startedAt": "2026-11-29T19:49:32.863107+00:00",
+      "otherJarHashesPreserved": true,
+      "existingConfigPreserved": true,
+      "clientEditingTested": false
+    },
+    {
+      "server": "arrakis",
+      "status": "paper-ready-axiom-enabled",
+      "sourceUrl": "https://cdn.modrinth.com/data/evkiwA7V/versions/93qRRLuz/AxiomPaperPlugin-6.0.1-for-MC26.2.jar",
+      "filename": "AxiomPaperPlugin-6.0.1-for-MC26.2.jar",
+      "sha256": "06f38a38e068e6008663b42c031df44f83cbb4dd097f945c234a5d5d64be0018",
+      "configSha256": "acca86fe25866bb3c2cec759dba4395f246dd52c058245b371881862d91ab468",
+      "startedAt": "2026-11-29T19:59:07.585130+00:00",
+      "otherJarHashesPreserved": true,
+      "existingConfigPreserved": true,
+      "clientEditingTested": false
+    }
+  ]
+}

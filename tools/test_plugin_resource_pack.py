@@ -51,6 +51,17 @@ class CompletePackTests(unittest.TestCase):
     baseline=json.loads((owner/'baseline-02e.json').read_text(encoding='utf-8'))['entries']
     changes={r['path']:r['sha256'] for r in json.loads((owner/'inputs.json').read_text(encoding='utf-8'))['entries']}
     self.assertEqual(len(changes),654)
+    blocks=pack.ROOT/'network/resource-pack/desert-blocks/inputs.json'
+    if blocks.is_file():
+     additions=json.loads(blocks.read_text(encoding='utf-8'))['entries'];self.assertEqual(len(additions),1293)
+     changes.update({r['path']:r['sha256'] for r in additions})
+     import plugin_vanilla_art as block_art
+     for row in additions:
+      key=row['path'];before=(pack.ROOT/'network/resource-pack/vanilla-art/overlay'/key).read_bytes()
+      w,h,rgba=block_art.decode_png(files[key]);bw,bh,original=block_art.decode_png(before)
+      self.assertEqual((w,h),(bw,bh),key);self.assertEqual(rgba[3::4],original[3::4],key)
+     self.assertFalse(set(changes)&block_art.PROTECTED)
+
     self.assertEqual(set(files),set(baseline))
     for key,expected in baseline.items():
      if key!='pack.mcmeta':self.assertEqual(hashlib.sha256(files[key]).hexdigest(),changes.get(key,expected),key)
