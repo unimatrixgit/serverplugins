@@ -9,3 +9,5 @@ The654 supplied item textures remain exactly as deployed0a. All other pack entri
 The generator is tools/generate-soft-desert-blocks.py, using the existing pinned artwork as input. Committed output hashes are in network/resource-pack/desert-blocks/inputs.json. Full-pack tests check the complete entry set, exact approved bytes, original dimensions and every alpha byte; animation metadata remains untouched. Renderer/client visual acceptance remains pending—file validation and this tiled preview do not prove in-game animation or visual acceptance.
 
 Rollout uses the existing guarded GUI-only profile with byte-identical GUI selected as required, publishing a new immutable pack URL/hash and changing owned configuration/pins only. Do not deploy other rebuilt runtime JARs. No Crysknife/Echest/Exchange changes are included.
+
+Grass/foliage/water UVs retain their runtime tint paths. The grass base preview is grayscale; actual biome tint still applies, so this pack does not promise uniform desert colours in every biome.
