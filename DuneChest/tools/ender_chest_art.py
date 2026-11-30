@@ -12,12 +12,12 @@ BODY = [(38, 24, 58), (44, 28, 66), (33, 20, 50), (50, 32, 74)]      # dark viol
 BRASS = [(196, 150, 70), (222, 178, 92), (160, 118, 52)]
 EDGE = (20, 12, 32)
 
-def body():
+def body(palette=BODY):
     im = Image.new("RGBA", (S, S))
     px = im.load()
     for y in range(S):
         for x in range(S):
-            px[x, y] = rng.choice(BODY) + (255,)
+            px[x, y] = rng.choice(palette) + (255,)
     return im
 
 def bevel(im):
@@ -50,12 +50,14 @@ side = bevel(body()); band(side, 1, 5); band(side, S - 6, S - 2); rivets(side, 3
 front = bevel(body()); band(front, 1, 7); band(front, S - 6, S - 2); eye(front); rivets(front, 4)
 d = ImageDraw.Draw(front); d.rectangle([S // 2 - 2, 6, S // 2 + 1, 10], fill=BRASS[1] + (255,), outline=BRASS[2] + (255,))   # latch
 
-top = bevel(body())
+# A lighter lid gives the lit frequency pads a visible frame, including in dark rooms.
+LID = [(106, 77, 118), (117, 86, 129), (97, 71, 109), (128, 94, 138)]
+top = bevel(body(LID))
 d = ImageDraw.Draw(top)
 for i in range(3):                                   # three recessed pad slots, matching the wool pads placed on top
     cx = int(round((i + 0.5) / 3 * S))
-    d.rectangle([cx - 5, S // 2 - 5, cx + 5, S // 2 + 5], fill=(14, 8, 22, 255), outline=BRASS[0] + (255,))
-    d.rectangle([cx - 4, S // 2 - 4, cx + 4, S // 2 + 4], outline=(60, 40, 90, 255))
+    d.rectangle([cx - 5, S // 2 - 5, cx + 5, S // 2 + 5], fill=(68, 46, 84, 255), outline=BRASS[1] + (255,))
+    d.rectangle([cx - 4, S // 2 - 4, cx + 4, S // 2 + 4], outline=(92, 66, 108, 255))
 bottom = bevel(body())
 
 os.makedirs(os.path.join(root, "textures/block"), exist_ok=True)

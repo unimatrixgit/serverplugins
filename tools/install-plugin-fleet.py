@@ -275,8 +275,12 @@ def plan(artifacts, inventory, expected_source):
             if not {'dunerealmsgui','mcgui'}.issubset(existing_paths):
                 raise ValueError('DuneChest pack delivery requires the installed GUI and MCGUI runtimes')
             installed=existing_paths.get('dunechest')
-            if installed is not None and digest(installed)!=chosen[0]['sha256']:
-                raise ValueError('Existing DuneChest differs from this first fleet release')
+            approved_dunechest = {
+                chosen[0]['sha256'],
+                'a1cd67aeea65d4a9dc98b75b1466fd54a120213e3eef31582c9492d546e484c2',
+            }
+            if installed is not None and digest(installed) not in approved_dunechest:
+                raise ValueError('Existing DuneChest differs from the approved release or predecessor')
             replaced={entry['filename'] for entry in previous}
             retained=[{'filename':path.name,'sha256':digest(path),'metadata':metadata(path)}
                       for path in sorted(plugins.glob('*.jar')) if path.name not in replaced]

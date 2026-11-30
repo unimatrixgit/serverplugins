@@ -388,9 +388,13 @@ public final class StorageModule implements Listener, CommandExecutor {
         made.add(body.getUniqueId());
         for (int i = 0; i < 3; i++) {
             double[] c = StorageRules.padCentre(f, i); final int idx = i;
-            var d = w.spawn(b.getLocation(), BlockDisplay.class, bd -> {
-                bd.setBlock(wool(p.colors[idx]).createBlockData()); bd.setPersistent(false);
-                bd.setTransformation(new Transformation(new Vector3f((float) (c[0] - 0.135), 1.012f, (float) (c[1] - 0.135)), new AxisAngle4f(), new Vector3f(0.27f, 0.05f, 0.27f), new AxisAngle4f()));
+            var d = w.spawn(b.getLocation().add(0, 1, 0), BlockDisplay.class, pad -> {
+                pad.setBlock(wool(p.colors[idx]).createBlockData());
+                pad.setPersistent(false);
+                pad.setBrightness(new Display.Brightness(15, 15));
+                pad.setTransformation(new Transformation(
+                        new Vector3f((float) (c[0] - 0.145), 0.025f, (float) (c[1] - 0.145)),
+                        new AxisAngle4f(), new Vector3f(0.29f, 0.055f, 0.29f), new AxisAngle4f()));
             });
             made.add(d.getUniqueId());
         }

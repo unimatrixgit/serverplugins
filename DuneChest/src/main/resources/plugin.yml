@@ -1,5 +1,5 @@
 name: DuneChest
-version: 1.0.1
+version: 1.0.2
 main: com.example.dunechest.DuneChest
 api-version: '1.21.8'
 softdepend: [floodgate, DuneMenus, DuneEss]
