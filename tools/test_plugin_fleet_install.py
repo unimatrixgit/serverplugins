@@ -58,6 +58,26 @@ class FleetInstallerTests(unittest.TestCase):
     def deployment(self):
         return installer.plan(self.artifacts, self.inventory, SOURCE)
 
+    def test_dunechest_fleet_requires_exact_lobby_and_planet_predecessors(self):
+        check = installer.verify_dunechest_fleet_target
+        incoming = installer.DUNECHEST_FLEET_JAR
+        predecessor = installer.DUNECHEST_PLANET_PREDECESSOR
+        lobby = Path('/opt/dunerealms/lobby')
+        arrakis = Path('/opt/dunerealms/servers/arrakis')
+        sigma = Path('/opt/dunerealms/servers/sigma_draconis_iv')
+        check('lobby', lobby, 'dune-lobby.service', incoming, None)
+        check('arrakis', arrakis, 'dune-arrakis.service', incoming, predecessor)
+        check('sigma_draconis_iv', sigma, 'dune-sigma_draconis_iv.service', incoming, incoming)
+        for target in (
+            ('lobby', arrakis, 'dune-lobby.service', incoming, None),
+            ('lobby', lobby, 'dune-lobby.service', incoming, predecessor),
+            ('arrakis', arrakis, 'dune-arrakis.service', incoming, None),
+            ('sigma_draconis_iv', sigma, 'dune-sigma_draconis_iv.service', incoming, predecessor),
+            ('arrakis', arrakis, 'dune-arrakis.service', predecessor, predecessor),
+        ):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                check(*target)
+
     def test_planning_is_read_only_and_requires_exact_source_and_hash(self):
         before = {p.name: p.read_bytes() for p in self.plugins.iterdir()}
         self.deployment()
