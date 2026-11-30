@@ -1,8 +1,8 @@
 name: DuneChest
-version: 1.0.8
+version: 1.0.9
 main: com.example.dunechest.DuneChest
 api-version: '1.21.8'
-softdepend: [floodgate, DuneMenus, DuneEss]
+softdepend: [floodgate, DuneMenus, DuneEss, JarvisTranslator]
 prefix: DuneChest
 description: DuneChest - colour-linked Ender Chests, Speed Hoppers and Auto Crafters
 commands:

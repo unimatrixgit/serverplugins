@@ -1,6 +1,6 @@
 plugins { java }
 group = "com.example"
-version = "1.0.8"
+version = "1.0.9"
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
